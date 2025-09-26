@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculadora de Salário Líquido</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Calculadora de Salário Líquido</h1>
+
+    {% if erro %}
+        <p style="color:red;">{{ erro }}</p>
+    {% endif %}
+
+    <form method="post">
+        <label for="salario">Salário Bruto (R$):</label>
+        <input type="text" id="salario" name="salario" required><br><br>
+
+        <label for="dependentes">Número de Dependentes:</label>
+        <input type="text" id="dependentes" name="dependentes" required><br><br>
+
+        <button type="submit">Calcular</button>
+    </form>
+
+    {% if resultado is not none %}
+        <h2>Salário Líquido: R$ {{ resultado }}</h2>
+    {% endif %}
+</body>
+</html>
